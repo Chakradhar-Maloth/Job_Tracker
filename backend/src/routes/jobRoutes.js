@@ -49,4 +49,63 @@ router.get('/', async (req, res) => {
   }
 });
 
+// 3. PUT: Update an existing job post by ID
+router.put('/:id', async (req, res) => {
+  try {
+    const updatedJob = await Job.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    if (!updatedJob) {
+      return res.status(404).json({ message: 'Job not found' });
+    }
+    res.status(200).json(updatedJob);
+  } catch (error) {
+    res.status(500).json({ message: 'Error updating job post', error: error.message });
+  }
+});
+
+// 4. DELETE: Delete a job post by ID
+router.delete('/:id', async (req, res) => {
+  try {
+    const deletedJob = await Job.findByIdAndDelete(req.params.id);
+    if (!deletedJob) {
+      return res.status(404).json({ message: 'Job not found' });
+    }
+    res.status(200).json({ message: 'Job deleted successfully' });
+  } catch (error) {
+    res.status(500).json({ message: 'Error deleting job post', error: error.message });
+  }
+});
+
+// 5. POST: Archive multiple jobs (setting status to 'Archived')
+router.post('/batch-archive', async (req, res) => {
+  try {
+    const { ids } = req.body;
+    await Job.updateMany({ _id: { $in: ids } }, { status: 'Archived' });
+    res.status(200).json({ message: 'Jobs archived successfully' });
+  } catch (error) {
+    res.status(500).json({ message: 'Error archiving jobs', error: error.message });
+  }
+});
+
+// 6. POST: Delete multiple jobs
+router.post('/batch-delete', async (req, res) => {
+  try {
+    const { ids } = req.body;
+    await Job.deleteMany({ _id: { $in: ids } });
+    res.status(200).json({ message: 'Jobs deleted successfully' });
+  } catch (error) {
+    res.status(500).json({ message: 'Error deleting jobs', error: error.message });
+  }
+});
+
+// 7. POST: Restore multiple archived jobs (setting status to 'Bookmarked')
+router.post('/batch-restore', async (req, res) => {
+  try {
+    const { ids } = req.body;
+    await Job.updateMany({ _id: { $in: ids } }, { status: 'Bookmarked' });
+    res.status(200).json({ message: 'Jobs restored successfully' });
+  } catch (error) {
+    res.status(500).json({ message: 'Error restoring jobs', error: error.message });
+  }
+});
+
 export default router;
