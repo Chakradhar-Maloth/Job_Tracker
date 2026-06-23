@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import searchIcon from '../assets/search.svg';
 
 export default function JobSearch({ onImportJob }) {
   const [query, setQuery] = useState('');
@@ -89,7 +90,7 @@ Job Responsibilities
 
   return (
     <div className="p-6 max-w-4xl mx-auto space-y-6 bg-gray-50 min-h-screen text-gray-800">
-      <div className="border-b border-gray-200 pb-4">
+      <div className="border-b border-gray-100 pb-4">
         <h1 className="text-3xl font-bold text-teal-800">Discover Job Openings</h1>
         <p className="text-gray-500 mt-1">Search developer listings and import them directly to your Career Copilot tracker pipeline.</p>
       </div>
@@ -101,9 +102,9 @@ Job Responsibilities
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search by job title or company (e.g. Vercel, Frontend)..."
-          className="w-full border border-gray-300 bg-white rounded-xl px-5 py-3 pl-12 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-transparent transition-all shadow-sm"
+          className="w-full border border-gray-100 bg-white rounded-xl px-5 py-3 pl-12 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-transparent transition-all shadow-sm"
         />
-        <div className="absolute left-4 top-3.5 text-gray-400 text-lg">🔍</div>
+        <div className="absolute left-4 top-3.5 text-gray-400 text-lg"><img src={searchIcon} alt="" className="w-4 h-4 opacity-50" /></div>
       </div>
 
       {/* Listings */}
@@ -116,11 +117,11 @@ Job Responsibilities
           filteredJobs.map(job => {
             const isImported = importedIds.includes(job.id);
             return (
-              <div key={job.id} className="bg-white p-6 rounded-xl border border-gray-150 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4 hover:border-teal-700/30 transition-colors">
+              <div key={job.id} className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4 hover:border-teal-700/30 transition-colors">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
                     <h2 className="text-lg font-bold text-gray-900">{job.title}</h2>
-                    <span className="bg-gray-150 text-gray-650 px-2 py-0.5 rounded text-[10px] font-bold uppercase">{job.location}</span>
+                    <span className="bg-gray-100 text-gray-650 px-2 py-0.5 rounded text-[10px] font-bold uppercase">{job.location}</span>
                   </div>
                   <p className="text-sm font-semibold text-teal-800 mb-2">{job.company}</p>
                   <p className="text-xs text-gray-400 font-mono">Max Salary: ₹{job.maxSalary.toLocaleString('en-IN')}</p>

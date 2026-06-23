@@ -18,7 +18,6 @@ const parseDescription = (text) => {
   headings.forEach(heading => {
     heading.labels.forEach(label => {
       let idx = lowercaseText.indexOf(label.toLowerCase());
-      // Handle multiple occurrences of same label if necessary, but first match is usually the header
       if (idx !== -1) {
         occurrences.push({ idx, heading, labelText: label });
       }
@@ -60,7 +59,6 @@ const parseDescription = (text) => {
   // Construct sections array
   sortedSections.forEach(sec => {
     if (sec.content) {
-      // Avoid duplicate headings in result array
       const existing = foundSections.find(s => s.title === sec.heading.title);
       if (!existing) {
         foundSections.push({ title: sec.heading.title, content: sec.content });
@@ -86,20 +84,20 @@ export default function JobDescription({ description }) {
 
   if (!description || description.trim() === '') {
     return (
-      <div className="text-gray-400 text-sm py-4 italic">
+      <div className="text-gray-400 text-xs py-4 italic">
         No job description details provided.
       </div>
     );
   }
 
   return (
-    <div className="space-y-6 select-text max-h-[50vh] overflow-y-auto pr-2">
+    <div className="space-y-4 select-text max-h-[50vh] overflow-y-auto pr-2 divide-y divide-gray-100">
       {sections.map((section, idx) => (
-        <div key={idx} className="border-l-4 border-teal-800 pl-4 py-1">
-          <h4 className="text-sm font-bold text-teal-900 uppercase tracking-wider mb-2">
+        <div key={idx} className="py-3.5 first:pt-0 last:pb-0">
+          <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">
             {section.title}
           </h4>
-          <p className="text-sm text-gray-700 whitespace-pre-line leading-relaxed">
+          <p className="text-sm text-gray-755 whitespace-pre-line leading-relaxed">
             {section.content}
           </p>
         </div>

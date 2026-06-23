@@ -45,17 +45,25 @@ const Navbar = ({ activePage, setActivePage }) => {
 
     return (
         <>
-            {/* MOBILE HAMBURGER */}
-            <button
-                onClick={() => setMobileOpen(true)}
-                className="md:hidden fixed top-4 left-4 z-50 cursor-pointer"
-            >
-                <img
-                    src={hamburgerIcon}
-                    alt=""
-                    className="w-6 h-6 opacity-70"
-                />
-            </button>
+            {/* MOBILE TOP BAR */}
+            <div className="md:hidden flex h-14 bg-white border-b border-gray-100 items-center px-4 fixed top-0 left-0 right-0 z-40 justify-between">
+                <div className="flex items-center gap-3">
+                    <button
+                        onClick={() => setMobileOpen(true)}
+                        className="cursor-pointer flex items-center justify-center p-1.5 hover:bg-gray-100 rounded-lg"
+                    >
+                        <img
+                            src={hamburgerIcon}
+                            alt="Open Menu"
+                            className="w-6 h-6 opacity-70"
+                        />
+                    </button>
+                    <span className="font-bold text-teal-850 text-sm tracking-wider uppercase">Career Copilot</span>
+                </div>
+                <div className="w-8 h-8 rounded-full bg-teal-800 text-white flex items-center justify-center text-xs font-semibold">
+                    {initials}
+                </div>
+            </div>
 
             {/* MOBILE OVERLAY */}
             {mobileOpen && (
@@ -67,7 +75,7 @@ const Navbar = ({ activePage, setActivePage }) => {
 
             {/* SIDEBAR */}
             <aside
-                className={` bg-white border-r flex flex-col justify-between transition-all duration-300 md:relative md:translate-x-0 fixed top-0 left-0 h-screen z-50
+                className={` bg-white border-r border-gray-100 flex flex-col justify-between transition-all duration-300 md:sticky md:top-0 fixed top-0 left-0 h-screen z-50
                     ${mobileOpen
                         ? "translate-x-0 w-64"
                         : "-translate-x-full md:translate-x-0"
@@ -77,10 +85,10 @@ const Navbar = ({ activePage, setActivePage }) => {
                 {/* TOP */}
                 <div>
                     {/* HEADER */}
-                    <div className="h-16 flex items-center justify-between px-4 border-b">
+                    <div className="h-16 flex items-center justify-between px-4">
                         {isOpen ? (
                             <>
-                                <img src={largeLogo} alt="Job Tracker" className="h-9 opacity-70" />
+                                <img src={largeLogo} alt="Job Tracker" className="h-9" />
 
                                 <button onClick={() => setIsOpen(false)} className="hidden md:block cursor-pointer" >
                                     <img src={closeIcon} alt="" className="w-5 h-5 opacity-70" />
@@ -88,7 +96,7 @@ const Navbar = ({ activePage, setActivePage }) => {
                             </>
                         ) : (
                             <button onClick={() => setIsOpen(true)} className="hidden md:block mx-auto cursor-pointer" >
-                                <img src={smallLogo} alt="" className="h-9 opacity-70" />
+                                <img src={smallLogo} alt="" className="h-9" />
                             </button>
                         )}
 
@@ -129,7 +137,7 @@ const Navbar = ({ activePage, setActivePage }) => {
                 </div>
 
                 {/* BOTTOM */}
-                <div className="border-t p-3">
+                <div className="p-3">
                     <div className="space-y-2">
                         <button 
                             onClick={() => handleNavClick("Support")}
@@ -169,7 +177,7 @@ const Navbar = ({ activePage, setActivePage }) => {
                         <img
                             src={largeLogo}
                             alt=""
-                            className="h-8 opacity-70"
+                            className="h-8"
                         />
                     </div>
                 </div>

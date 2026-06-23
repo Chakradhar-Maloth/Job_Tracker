@@ -191,9 +191,9 @@ const Add = ({ job, onClose, onSuccess }) => {
                         </div>
                     </div>
 
-                    {/* Excitement */}
+                    {/* Chances */}
                     <div>
-                        <label className="block mb-2 text-sm font-semibold text-gray-700">Excitement Level</label>
+                        <label className="block mb-2 text-sm font-semibold text-gray-700">Chances</label>
                         <div className="flex gap-2">
                             {[1, 2, 3, 4, 5].map((star) => (
                                 <button
