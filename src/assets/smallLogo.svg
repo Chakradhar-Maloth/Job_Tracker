@@ -1,0 +1,38 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    
+    <!-- Background -->
+    <rect width="200" height="200" rx="40" fill="#0F766E"/>
+
+    <!-- Briefcase -->
+    <rect x="40" y="65" width="120" height="85" rx="12" fill="#14B8A6"/>
+    
+    <!-- Handle -->
+    <path d="M75 65V52C75 43 82 36 91 36H109C118 36 125 43 125 52V65"
+          stroke="white"
+          stroke-width="8"
+          stroke-linecap="round"/>
+
+    <!-- JT -->
+    <text x="100"
+          y="122"
+          text-anchor="middle"
+          fill="white"
+          font-size="42"
+          font-family="Arial, sans-serif"
+          font-weight="700">
+        JT
+    </text>
+
+    <!-- Tracking Arrow -->
+    <path d="M55 160L82 133"
+          stroke="#A7F3D0"
+          stroke-width="8"
+          stroke-linecap="round"/>
+
+    <path d="M74 133H82V141"
+          stroke="#A7F3D0"
+          stroke-width="8"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+
+</svg>

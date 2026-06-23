@@ -1,0 +1,25 @@
+<svg width="260" height="60" viewBox="0 0 260 60" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- Icon Background -->
+  <rect x="5" y="5" width="50" height="50" rx="12" fill="#0F766E"/>
+
+  <!-- Tracking Symbol -->
+  <circle cx="30" cy="30" r="16" fill="none" stroke="#A7F3D0" stroke-width="3"/>
+
+  <path d="M18 30H42" stroke="#ECFDF5" stroke-width="5" stroke-linecap="round"/>
+
+  <path d="M30 18V30" stroke="#ECFDF5" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Text -->
+  <text
+    x="70"
+    y="39"
+    font-size="28"
+    font-family="Inter, Arial, sans-serif"
+    font-weight="700"
+    fill="#0F766E"
+  >
+    Job Tracker
+  </text>
+
+</svg>
